@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>GIF Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <h1>Welcome to the GIF Shop!</h1>
+    <a href="{{ url_for('show_cart') }}">Cart ({{ cart|length if cart else 0 }})</a>
+    <div class="gallery">
+        {% for gif in gifs %}
+        <div class="gif-card">
+            <a href="{{ url_for('product', gif_id=gif.id) }}">
+                <img src="{{ gif.url }}" alt="{{ gif.name }}" width="150"/>
+                <p>{{ gif.name }} - ${{ gif.price }}</p>
+            </a>
+            <form action="{{ url_for('add_to_cart', gif_id=gif.id) }}" method="post">
+                <button type="submit">Add to Cart</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
